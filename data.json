@@ -1,0 +1,12 @@
+{
+  "accounts": [
+    { "code": "4-101", "name": "Petty Cash Replenishment", "type": "in" },
+    { "code": "4-102", "name": "Other Receipts", "type": "in" },
+    { "code": "5-101", "name": "Office Supplies Expense", "type": "out" },
+    { "code": "5-102", "name": "Meals Expense", "type": "out" },
+    { "code": "5-103", "name": "Transportation Expense", "type": "out" },
+    { "code": "5-104", "name": "Cleaning Supplies Expense", "type": "out" },
+    { "code": "5-105", "name": "Miscellaneous Expense", "type": "out" },
+    { "code": "4-100", "name": "Opening Balance", "type": "in" }
+  ]
+}

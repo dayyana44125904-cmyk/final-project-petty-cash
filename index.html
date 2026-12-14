@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Petty Cash Book</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Page header -->
+  <header class="site-header">
+    <h1>Petty Cash Book</h1>
+    <nav aria-label="Page navigation">
+      <a href="#form-section">Record transaction</a>
+      <a href="#table-section">Cash book</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Balance summary (updated automatically) -->
+    <section class="summary" aria-label="Cash summary">
+      <button type="button" class="summary-item receipts" data-filter="in" data-hint="Click to show receipts only" aria-pressed="false">
+        <span class="label">Total receipts</span>
+        <strong id="totalIn">Rp 0</strong>
+        <span class="card-hint">Click to show receipts only</span>
+      </button>
+      <button type="button" class="summary-item payments" data-filter="out" data-hint="Click to show payments only" aria-pressed="false">
+        <span class="label">Total payments</span>
+        <strong id="totalOut">Rp 0</strong>
+        <span class="card-hint">Click to show payments only</span>
+      </button>
+      <button type="button" class="summary-item balance" data-filter="all" data-hint="Click to show all transactions">
+        <span class="label">Cash balance</span>
+        <strong id="balance">Rp 0</strong>
+        <span class="card-hint">Click to show all transactions</span>
+      </button>
+    </section>
+
+    <div class="layout">
+      <!-- Input form -->
+      <section id="form-section" class="panel">
+        <h2>Record transaction</h2>
+        <form id="cashForm" class="form-grid" novalidate>
+          <div class="field">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date">
+            <small class="error" id="dateError"></small>
+          </div>
+
+          <div class="field">
+            <label for="type">Transaction type</label>
+            <select id="type" name="type">
+              <option value="">-- Select type --</option>
+              <option value="in">Cash receipt</option>
+              <option value="out">Cash payment</option>
+            </select>
+            <small class="error" id="typeError"></small>
+          </div>
+
+          <div class="field">
+            <label for="account">Account</label>
+            <select id="account" name="account">
+              <option value="">Loading accounts...</option>
+            </select>
+            <small class="error" id="accountError"></small>
+          </div>
+
+          <div class="field wide">
+            <label for="description">Description</label>
+            <input type="text" id="description" name="description" placeholder="Example: Buy A4 paper">
+            <small class="error" id="descriptionError"></small>
+          </div>
+
+          <div class="field">
+            <label for="amount">Amount (Rp)</label>
+            <input type="number" id="amount" name="amount" min="0" step="1" placeholder="0">
+            <small class="error" id="amountError"></small>
+          </div>
+
+          <div class="actions">
+            <p class="form-message" id="formMessage" role="status"></p>
+            <button type="submit" class="btn-save">Save transaction</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Transaction table -->
+      <section id="table-section" class="panel">
+        <h2>Cash book</h2>
+        <p class="filter-info" id="filterInfo"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Account</th>
+                <th>Description</th>
+                <th class="num">Receipts</th>
+                <th class="num">Payments</th>
+                <th class="num">Balance</th>
+              </tr>
+            </thead>
+            <tbody id="cashBody"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">Total</td>
+                <td class="num" id="footIn">Rp 0</td>
+                <td class="num" id="footOut">Rp 0</td>
+                <td class="num" id="footBalance">Rp 0</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Basic Programming Final Project &ndash; Politeknik Negeri Semarang</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
